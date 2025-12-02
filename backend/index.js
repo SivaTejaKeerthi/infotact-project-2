@@ -95,14 +95,12 @@ app.use((req, res) => {
   });
 });
 
-app.use((err, req, res, next) => {
-  console.error("Server Error:", err.stack);
-  res.status(500).json({
-    message: "Something went wrong!",
-    error:
-      process.env.NODE_ENV === "development"
-        ? err.message
-        : "Internal server error",
+// 404 handler for undefined routes
+app.use((req, res) => {
+  res.status(404).json({
+    message: "Oops! This page does not exist 😅",
+    path: req.originalUrl,
+    suggestion: "Check the URL or go to /health",
   });
 });
 
